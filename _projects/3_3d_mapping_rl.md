@@ -18,7 +18,7 @@ period: Spring 2026
 website: https://marcodene.github.io/3dv.github.io/
 ---
 
-*This page is still a work in progress — for now it's just a quick summary of the project.*
+_This page is still a work in progress — for now it's just a quick summary of the project._
 
 **Computer Vision and Geometry Lab, ETH Zürich** (Daniel Barath) — Spring 2026
 
