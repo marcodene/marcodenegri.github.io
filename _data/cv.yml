@@ -54,7 +54,7 @@ cv:
 
     Experience:
       - company: ETH AI Center (Apertus group)
-        position: "Degeneration Detection Is Not Early Warning (accepted at NeurIPS 2026 Workshop)"
+        position: "Detection Is Not Early Warning: Evaluating Token-Level Alarms on Language Model Failures (accepted at NeurIPS 2026 Workshop)"
         location: Zürich, Switzerland
         start_date: 2026-02
         end_date: 2026-10
@@ -82,7 +82,7 @@ cv:
           - Trained an RL agent using PPO to dynamically allocate resolution in a 3D map, keeping high detail only where relevant to the task under a tight memory budget, and built a supporting Python library with online adaptive resolution, integrated with the PEANUT navigation agent in the AI Habitat simulator, cutting memory usage by 88.6% in test episodes while maintaining task success.
 
     Publications:
-      - name: Degeneration Detection Is Not Early Warning
+      - name: "Detection Is Not Early Warning: Evaluating Token-Level Alarms on Language Model Failures"
         publisher: "NeurIPS 2026 Workshop: Interpretability as a Science"
         releaseDate: 2026
         summary: "M. De Negri, L. Sartori, L. Baggi, M. Reihs, E. F. Ďurech, M. El-Assady, V. Pyatkin, A. Hedström"
