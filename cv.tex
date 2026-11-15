@@ -64,27 +64,31 @@
 % ============================================================
 \section{RESEARCH}
 
-\noindent{\small\textbf{ETH AI Center (Apertus group)}\hfill\textbf{Zürich, Switzerland}}\\[-2pt]
-\textit{Degeneration Detection Is Not Early Warning -- accepted at NeurIPS 2026 Workshop}\hfill Spring 2026
+\noindent{\small\textbf{CAMLab, ETH Zürich (Prof. Siddhartha Mishra, David Graber)}\hfill\textbf{Zürich, Switzerland}}\\[-2pt]
+\textit{Energy-Aware Sampling for Protein--Ligand Co-Folding Models}\hfill Fall 2026 -- present
 \begin{itemize}
-  \item Trained linear probes on the hidden states of Apertus-8B, Llama-3.1-8B and Mistral-7B to warn, token by token, that a model is about to fall into a repetitive loop, before it shows in the text.
-  \item Proposed ONWARD, an evaluation that fixes the false-alarm rate on healthy responses and scores alarms against a human-verified failure onset; showed that AUROC saturates on this task and cannot tell an early warning from a late detection, and that LoRA adaptation below the probe more than doubles warning coverage on all three models. Run on the Alps supercomputer (CSCS).
+  \item Investigating the conformational and pose multimodality captured by co-folding models (e.g.\ Boltz-2), and developing energy-aware sampling so that alternative protein conformations and ligand poses are generated at frequencies reflecting their relative free energies.
+\end{itemize}
+
+\vspace{2pt}
+\noindent{\small\textbf{ETH AI Center, Apertus group (Dr. Anna Hedström, Dr. Valentina Pyatkin)}\hfill\textbf{Zürich, Switzerland}}\\[-2pt]
+\textit{Detection Is Not Early Warning -- NeurIPS 2026 Workshop}\hfill Spring 2026 -- present
+\begin{itemize}
+  \item Proposed PREWARN, which calibrates a token-level monitor to an error budget and scores its alarms against a human-verified failure onset; on repetitive degeneration AUROC rates a length-only rule near-perfect, while probes on Apertus-8B and Llama-3.1-8B warn before most loops (median 137--232 tokens early) and no untrained baseline beats random alarms. Run on Alps (CSCS).
+\end{itemize}
+
+\vspace{2pt}
+\noindent{\small\textbf{CVG Lab, ETH Zürich (Prof. Marc Pollefeys, Dr. Daniel Barath)}\hfill\textbf{Zürich, Switzerland}}\\[-2pt]
+\textit{Task-Aware 3D Mapping on a Memory Budget -- CVPR 2027 submission}\hfill Spring 2026 -- present
+\begin{itemize}
+  \item Trained with PPO a policy that decides at each step how much of a multi-resolution voxel map to coarsen or refine, by relevance to the planned route under a hard memory budget; trained on HM3D only, it transfers zero-shot to MP3D and Gibson and beats fixed resolutions and a greedy allocator.
 \end{itemize}
 
 \vspace{2pt}
 \noindent{\small\textbf{Learning \& Adaptive Systems Group (Prof. Andreas Krause, Scott Sussex)}\hfill\textbf{Zürich, Switzerland}}\\[-2pt]
-\textit{Generative Antibody Design with Protein Language Models}\hfill Spring 2026 -- present
+\textit{Generative Antibody Design with Protein Language Models}\hfill Spring 2026
 \begin{itemize}
-  \item Turning ESM2, a masked protein language model, into a generative model for antibody design, fine-tuning on yeast-display binding data via Direct Preference Optimization (DPO) to generate higher-affinity CDR-H3 variants of the C05 broadly neutralizing anti-flu antibody.
-  \item Showed that evotuning (unsupervised fine-tuning on antibody sequence databases) gives a better starting point for DPO than the vanilla model, especially in the low-data regime, reaching a Spearman correlation of 0.65 between model scores and experimental binding on held-out test sets.
-  \item Generated novel variants via Gibbs sampling and beam search on the ETH Euler HPC cluster.
-\end{itemize}
-
-\vspace{2pt}
-\noindent{\small\textbf{Computer Vision and Geometry Lab, ETH Zürich (Daniel Barath)}\hfill\textbf{Zürich, Switzerland}}\\[-2pt]
-\textit{Goal-driven 3D Map Generation with Reinforcement Learning} \textbar{} \href{https://marcodenegri.com/3dv.github.io/}{Project Website}\hfill Spring 2026
-\begin{itemize}
-  \item Trained an RL agent using PPO to dynamically allocate resolution in a 3D map, keeping high detail only where relevant to the task under a tight memory budget, and built a supporting Python library with online adaptive resolution, integrated with the PEANUT navigation agent in the AI Habitat simulator, cutting memory usage by 88.6\% in test episodes while maintaining task success.
+  \item Fine-tuned ESM2 with DPO on yeast-display binding data to generate higher-affinity CDR-H3 variants of the C05 anti-flu antibody; reached a Spearman of 0.65 with experimental binding and showed that evotuning is a better starting point for DPO in the low-data regime.
 \end{itemize}
 
 % ============================================================
@@ -93,8 +97,17 @@
 \section{PUBLICATIONS}
 
 \begin{itemize}
-  \item \textbf{M. De Negri}, L. Sartori, L. Baggi, M. Reihs, E. F. \v{D}urech, M. El-Assady, V. Pyatkin, A. Hedström. \textit{Degeneration Detection Is Not Early Warning.} NeurIPS 2026 Workshop: Interpretability as a Science.
-  \item Project Apertus (\textbf{M. De Negri}, contributor, Interpretability team). \textit{From Open Text Models to Open Multimodal Reasoners: Apertus v1.5 Technical Report.} \href{https://arxiv.org/abs/2610.15542}{arXiv:2610.15542}, 2026.
+  \item \textbf{M. De Negri}, L. Sartori, L. Baggi, M. Reihs, E. F. \v{D}urech, M. El-Assady, V. Pyatkin, A. Hedström. \textit{Detection Is Not Early Warning: Evaluating Token-Level Alarms on Language Model Failures.} NeurIPS 2026 Workshop: Interpretability as a Science; also presented as a poster at the \href{https://machine-intelligence.io/}{Machine Intelligence Summit 2026}, Zürich. \href{https://arxiv.org/abs/2611.16803}{arXiv:2611.16803}.
+  \item Project Apertus (\textbf{M. De Negri}, contributor, Interpretability team). \textit{Apertus 1.5: From Open Text Models to Open Multimodal Reasoners.} \href{https://arxiv.org/abs/2610.15542}{arXiv:2610.15542}, 2026.
+\end{itemize}
+
+% ============================================================
+%  TALKS
+% ============================================================
+\section{TALKS}
+
+\begin{itemize}
+  \item \textit{Apertus Claritas: An Inside View of Switzerland's Open Model.} ETH AI Center Academic Talk Series (AICATS) Spotlight, Zürich, Nov 2026. \href{https://ai.ethz.ch/research/events/academic-talks/details.apertus-claritas-an-inside-view-of-switzerlands-open-model.79196.html}{Event page}.
 \end{itemize}
 
 % ============================================================
@@ -104,15 +117,14 @@
 
 \noindent\textbf{ETH Zürich}\hfill\textbf{Zürich, Switzerland}\\[-2pt]
 \textit{Master of Science in Computer Science}\hfill September 2025 - present\\[-2pt]
-\textit{Major in Machine Intelligence}\hfill \textbf{GPA: 5.63/6.0}
+\textit{Major in Machine Intelligence}\hfill \textbf{GPA: 5.53/6.0}
 
 \vspace{2pt}
 \noindent\textbf{Politecnico di Milano}\hfill\textbf{Milan, Italy}\\[-2pt]
 \textit{Bachelor's in Engineering of Computer Systems}\hfill September 2022 -  July 2025\\[-2pt]
 \hfill Final Grade: 110/110 with honors
 \begin{itemize}
-  \item \textbf{Honors:} ``Best Freshmen Youth Fund'' issued by Politecnico di Milano.
-  \item Tuition tax exemption for 2 years (merit-based).
+  \item \textbf{Honors:} ``Best Freshmen Youth Fund'' issued by Politecnico di Milano; 2-year merit tuition exemption.
 \end{itemize}
 
 \vspace{2pt}
@@ -124,24 +136,15 @@
 \textit{Summer Session in Communication}\hfill August 2023
 
 % ============================================================
-%  SKILLS
+%  SKILLS & LANGUAGES
 % ============================================================ 
-\section{SKILLS}
+\section{SKILLS \& LANGUAGES}
 
 \begin{itemize}
   \item \textbf{Programming Languages:} Python, Java, C/C++, JavaScript/TypeScript, SQL, LaTeX
   \item \textbf{ML \& Data:} PyTorch, HuggingFace Transformers, NumPy, pandas, scikit-learn, Matplotlib, W\&B
   \item \textbf{Tools \& Infrastructure:} Git, Linux, SLURM (Euler HPC), Docker, React, Next.js
+  \item \textbf{Languages:} Italian - Native \textbar{} English - C1 (IELTS, Band 7 - July 2024)
 \end{itemize}
-
-% ============================================================
-%  LANGUAGES
-% ============================================================
-\section{LANGUAGES}
-
-\begin{itemize}
-  \item Italian - Native \textbar{} English - C1 (IELTS, Band 7 - July 2024)
-\end{itemize}
-
 
 \end{document}
