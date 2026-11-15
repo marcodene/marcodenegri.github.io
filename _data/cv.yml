@@ -4,7 +4,7 @@ cv:
   email: mdenegri@ethz.ch
   location: Zürich, Switzerland
   image: ""
-  summary: MSc student in Computer Science (Machine Intelligence) at ETH Zürich, working on protein language models for antibody design, LLM interpretability, and reinforcement learning.
+  summary: MSc student in Computer Science (Machine Intelligence) at ETH Zürich, working on generative models for protein structure, LLM interpretability, and reinforcement learning.
 
   social_networks:
     - network: GitHub
@@ -25,7 +25,7 @@ cv:
         studyType: MSc in Computer Science
         start_date: 2025-09
         end_date: present
-        score: "GPA: 5.63/6.0"
+        score: "GPA: 5.53/6.0"
 
       - institution: Politecnico di Milano
         location: Milan, Italy
@@ -36,8 +36,7 @@ cv:
         end_date: 2025-07
         score: "Final grade: 110/110 with honors"
         highlights:
-          - "Best Freshmen Youth Fund honors, issued by Politecnico di Milano."
-          - "Tuition tax exemption for 2 years (merit-based)."
+          - "Best Freshmen Youth Fund honors, issued by Politecnico di Milano; 2-year merit tuition exemption."
 
       - institution: Universidad de Málaga
         location: Málaga, Spain
@@ -53,44 +52,56 @@ cv:
         end_date: 2023-08
 
     Experience:
-      - company: ETH AI Center (Apertus group)
-        position: "Detection Is Not Early Warning: Evaluating Token-Level Alarms on Language Model Failures (accepted at NeurIPS 2026 Workshop)"
+      - company: CAMLab, ETH Zürich (Prof. Siddhartha Mishra, David Graber)
+        position: "Energy-Aware Sampling for Protein–Ligand Co-Folding Models"
         location: Zürich, Switzerland
-        start_date: 2026-02
-        end_date: 2026-10
+        start_date: 2026-09
+        end_date: present
         highlights:
-          - Trained linear probes on the hidden states of Apertus-8B, Llama-3.1-8B and Mistral-7B to warn, token by token, that a model is about to fall into a repetitive loop, before it shows in the text.
-          - Proposed ONWARD, an evaluation that fixes the false-alarm rate on healthy responses and scores alarms against a human-verified failure onset; showed that AUROC saturates on this task and cannot tell an early warning from a late detection, and that LoRA adaptation below the probe more than doubles warning coverage on all three models. Run on the Alps supercomputer (CSCS).
+          - Investigating the conformational and pose multimodality captured by co-folding models (e.g. Boltz-2), and developing energy-aware sampling so that alternative protein conformations and ligand poses are generated at frequencies reflecting their relative free energies.
 
-      - company: Learning & Adaptive Systems Group, ETH Zürich (Prof. Andreas Krause, Scott Sussex)
-        position: "Research Project: Generative Antibody Design with Protein Language Models"
+      - company: ETH AI Center, Apertus group (Dr. Anna Hedström, Dr. Valentina Pyatkin)
+        position: "Detection Is Not Early Warning (NeurIPS 2026 Workshop)"
         location: Zürich, Switzerland
         start_date: 2026-02
         end_date: present
         highlights:
-          - Turning ESM2, a masked protein language model, into a generative model for antibody design, fine-tuning on yeast-display binding data via Direct Preference Optimization (DPO) to generate higher-affinity CDR-H3 variants of the C05 broadly neutralizing anti-flu antibody.
-          - Showed that evotuning (unsupervised fine-tuning on antibody sequence databases) gives a better starting point for DPO than the vanilla model, especially in the low-data regime, reaching a Spearman correlation of 0.65 between model scores and experimental binding on held-out test sets.
-          - Generated novel variants via Gibbs sampling and beam search on the ETH Euler HPC cluster.
+          - Proposed PREWARN, which calibrates a token-level monitor to an error budget and scores its alarms against a human-verified failure onset; on repetitive degeneration AUROC rates a length-only rule near-perfect, while probes on Apertus-8B and Llama-3.1-8B warn before most loops (median 137–232 tokens early) and no untrained baseline beats random alarms. Run on Alps (CSCS).
 
-      - company: Computer Vision and Geometry Lab, ETH Zürich (Daniel Barath)
-        position: "Research Project: Goal-driven 3D Map Generation with Reinforcement Learning"
+      - company: CVG Lab, ETH Zürich (Prof. Marc Pollefeys, Dr. Daniel Barath)
+        position: "Task-Aware 3D Mapping on a Memory Budget (CVPR 2027 submission)"
+        location: Zürich, Switzerland
+        start_date: 2026-02
+        end_date: present
+        url: https://marcodenegri.com/3dv.github.io/
+        highlights:
+          - Trained with PPO a policy that decides at each step how much of a multi-resolution voxel map to coarsen or refine, by relevance to the planned route under a hard memory budget; trained on HM3D only, it transfers zero-shot to MP3D and Gibson and beats fixed resolutions and a greedy allocator.
+
+      - company: Learning & Adaptive Systems Group, ETH Zürich (Prof. Andreas Krause, Scott Sussex)
+        position: "Generative Antibody Design with Protein Language Models"
         location: Zürich, Switzerland
         start_date: 2026-02
         end_date: 2026-06
-        url: https://marcodenegri.com/3dv.github.io/
         highlights:
-          - Trained an RL agent using PPO to dynamically allocate resolution in a 3D map, keeping high detail only where relevant to the task under a tight memory budget, and built a supporting Python library with online adaptive resolution, integrated with the PEANUT navigation agent in the AI Habitat simulator, cutting memory usage by 88.6% in test episodes while maintaining task success.
+          - Fine-tuned ESM2 with DPO on yeast-display binding data to generate higher-affinity CDR-H3 variants of the C05 anti-flu antibody; reached a Spearman of 0.65 with experimental binding and showed that evotuning is a better starting point for DPO in the low-data regime.
 
     Publications:
       - name: "Detection Is Not Early Warning: Evaluating Token-Level Alarms on Language Model Failures"
         publisher: "NeurIPS 2026 Workshop: Interpretability as a Science"
         releaseDate: 2026
+        url: https://arxiv.org/abs/2611.16803
         summary: "M. De Negri, L. Sartori, L. Baggi, M. Reihs, E. F. Ďurech, M. El-Assady, V. Pyatkin, A. Hedström"
-      - name: "From Open Text Models to Open Multimodal Reasoners: Apertus v1.5 Technical Report"
+      - name: "Apertus 1.5: From Open Text Models to Open Multimodal Reasoners"
         publisher: arXiv:2610.15542
         releaseDate: 2026
         url: https://arxiv.org/abs/2610.15542
         summary: "Project Apertus (M. De Negri, contributor, Interpretability team)"
+
+    Talks:
+      - name: "Apertus Claritas: An Inside View of Switzerland's Open Model"
+        publisher: "ETH AI Center Academic Talk Series (AICATS) Spotlight, Zürich"
+        releaseDate: 2026-11
+        url: https://ai.ethz.ch/research/events/academic-talks/details.apertus-claritas-an-inside-view-of-switzerlands-open-model.79196.html
 
     Skills:
       - name: Programming Languages

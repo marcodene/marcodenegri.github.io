@@ -1,7 +1,7 @@
 ---
 layout: page
-title: Goal-driven 3D Map Generation with Reinforcement Learning
-description: An RL agent that dynamically allocates resolution in a 3D map under a tight memory budget.
+title: Task-Aware 3D Mapping on a Memory Budget
+description: An RL policy that decides how much of a multi-resolution 3D map to coarsen or refine under a hard memory budget. Submitted to CVPR 2027.
 importance: 3
 category: research
 related_publications: false
@@ -14,14 +14,14 @@ more_authors:
   - Daniel Barath
   - Jelena Trisovic
 group: Computer Vision and Geometry Lab, ETH Zürich
-period: Spring 2026
+period: Spring 2026 – present
 website: https://marcodene.github.io/3dv.github.io/
 ---
 
 _This page is still a work in progress — for now it's just a quick summary of the project._
 
-**Computer Vision and Geometry Lab, ETH Zürich** (Daniel Barath) — Spring 2026
+**Computer Vision and Geometry Lab, ETH Zürich** (Prof. Marc Pollefeys, Dr. Daniel Barath) — Spring 2026 – present · Submitted to CVPR 2027
 
-Trained an RL agent using PPO to dynamically allocate resolution in a 3D map, learning to keep high detail in regions relevant to the task at hand while compressing the rest, under a tight memory budget.
+Trained with PPO a policy that decides at each step how much of a multi-resolution voxel map to coarsen or refine, by relevance to the planned route under a hard memory budget.
 
-Built a Python library for 3D maps with online adaptive resolution (incremental delta-buffer updates, raycasting-based false-obstacle pruning) and integrated it with the PEANUT navigation agent in the AI Habitat simulator, cutting memory usage by 88.6% in test episodes while maintaining task success.
+Trained on HM3D only, the policy transfers zero-shot to MP3D and Gibson and beats fixed resolutions and a greedy allocator.

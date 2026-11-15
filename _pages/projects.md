@@ -39,6 +39,9 @@ display_categories: [research]
         {% else %}
           <a href="{{ project.url | relative_url }}" class="btn btn-sm z-depth-0" role="button">Website</a>
         {% endif %}
+        {% if project.arxiv %}
+          <a href="https://arxiv.org/abs/{{ project.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
+        {% endif %}
         {% if project.pdf %}
           {% if project.pdf contains '://' %}
             <a href="{{ project.pdf }}" class="btn btn-sm z-depth-0" role="button">PDF</a>
@@ -81,6 +84,9 @@ display_categories: [research]
           <a href="{{ project.website }}" class="btn btn-sm z-depth-0" role="button">Website</a>
         {% else %}
           <a href="{{ project.url | relative_url }}" class="btn btn-sm z-depth-0" role="button">Website</a>
+        {% endif %}
+        {% if project.arxiv %}
+          <a href="https://arxiv.org/abs/{{ project.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
         {% endif %}
         {% if project.pdf %}
           {% if project.pdf contains '://' %}
